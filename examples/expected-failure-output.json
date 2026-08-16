@@ -1,0 +1,14 @@
+{
+  "status": "accepted",
+  "product": {
+    "present": false
+  },
+  "failure": {
+    "kind": "partner-http-error",
+    "httpStatus": 405,
+    "projectedAsCompleted": false
+  },
+  "verifier": {
+    "verdict": "BLOCKED"
+  }
+}

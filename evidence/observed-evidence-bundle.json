@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "acps.agentteams.e2e-input.v1",
+  "agentTeams": {
+    "version": "v1.2.2",
+    "commit": "849182af8e017168a5a200a87b1062142caf462d",
+    "teamName": "acps-outbound-e2e",
+    "leaderWorkerName": "acps-e2e-team-leader",
+    "taskId": "acps-e2e-outbound-20260814-0502",
+    "matrixRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+    "matrixEventId": "$ulByXDy_V4SWsJ_dIaZEqnVBYOlThTJFgmZBtwnnOg0",
+    "resultDeliveredToSameTask": true
+  },
+  "transport": {
+    "protocol": "standard-mcp",
+    "kind": "streamable-http",
+    "endpoint": "http://192.168.0.1:8766/mcp"
+  },
+  "acps": {
+    "taskId": "task_af94e37ddfcc",
+    "sessionId": "session_9a2ef0178ccc",
+    "partnerAic": "1.2.156.3088.1.0001.00001.UXXA7J.AYRK14.1BXO",
+    "state": "completed",
+    "lifecycle": [
+      "prepared",
+      "submitted",
+      "completed"
+    ],
+    "sourceContext": {
+      "teamName": "acps-outbound-e2e",
+      "workerName": "acps-e2e-team-leader",
+      "role": "team_leader",
+      "matrixRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+      "matrixEventId": "$ulByXDy_V4SWsJ_dIaZEqnVBYOlThTJFgmZBtwnnOg0",
+      "agentTeamsTaskId": "acps-e2e-outbound-20260814-0502"
+    },
+    "product": {
+      "kind": "csv-normalization",
+      "summary": "External csv-mcp Partner returned normalized.csv and a structured two-row Product containing the exact E2E marker.",
+      "marker": "ACPS_AGENTTEAMS_PARTNER_OK_20260814_0502",
+      "fileSha256": "71a4b860879012c84522d00f08b6e8865c9eeb2bf016e9b88a7ab3082fc56249",
+      "sources": [
+        "https://www.ioa.pub/aip-csv-mcp/rpc"
+      ],
+      "limitations": [
+        "The Partner completed during Start, so Complete was neither required nor authorized."
+      ]
+    },
+    "evidence": [
+      {
+        "kind": "agentteams-source-context"
+      },
+      {
+        "kind": "sdk-task-result"
+      },
+      {
+        "kind": "partner-product-file-digest"
+      }
+    ]
+  },
+  "verifier": {
+    "workerName": "acps-e2e-verifier-worker",
+    "verdict": "PASS",
+    "checkedAgentTeamsTaskId": "acps-e2e-outbound-20260814-0502",
+    "checkedAcpsTaskId": "task_af94e37ddfcc",
+    "checkedProduct": true,
+    "checkedEvidence": true
+  },
+  "failure": {
+    "category": "partner-http-method-rejected",
+    "agentTeamsTaskId": "acps-e2e-outbound-20260814-0502-verify",
+    "matrixRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+    "matrixEventId": "$EafWWaDwIRK27BTl8Bo6L4zz3wK28qhGhmVlyYoKb4M",
+    "adapterState": "accepted",
+    "projectedCompleted": false,
+    "observedErrorCode": "HTTP_405_METHOD_NOT_ALLOWED",
+    "verifierVerdict": "BLOCKED"
+  },
+  "provenance": {
+    "runtimeObserved": true,
+    "capturedAt": "2026-08-14T05:34:25Z",
+    "agentTeamsArtifactSha256": "f0db4cd2e70eb14db0554fe750a5f4a77e0871e6e3b8378fa43b69ac71bd36f8",
+    "adapterArtifactSha256": "801eaaa827e7b7355fbf6997b8ebd2678658f3d1a19f0966f2037d39dd3e969b",
+    "teamHarnessArtifactSha256": "ffd9f18b50426291041d6d8f8919520e7f6ee44a888909aae7ea65fbcc6c8fcf",
+    "commands": [
+      "wsl -d openclaw -- docker exec agentteams-controller agt get teams",
+      "wsl -d openclaw -- docker exec agentteams-controller agt get workers",
+      "py -3.11 scripts/agentteams/run_agentteams_v1_2_2_e2e.py --input docs/evidence/agentteams-v1.2.2/observed-evidence-bundle.json --agentteams-artifact docs/evidence/agentteams-v1.2.2/agentteams-observed.json --adapter-artifact docs/evidence/agentteams-v1.2.2/adapter-observed.json --teamharness-artifact docs/evidence/agentteams-v1.2.2/teamharness-observed.json --check-only"
+    ]
+  }
+}

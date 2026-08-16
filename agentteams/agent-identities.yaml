@@ -1,0 +1,52 @@
+schemaVersion: acps-agentteams-identity/v1
+agentTeamsVersion: v1.2.2
+teamName: acps-outbound-team
+agents:
+  - resourceName: acps-team-leader
+    role: team_leader
+    capabilities:
+      - task-decomposition
+      - acps-discovery
+      - acps-direct-lifecycle
+      - evidence-aggregation
+    permissions:
+      teamHarness: leader
+      matrix: team-room-and-assigned-direct-messages
+      sharedWorkspace: read-write
+      acpsMcp: outbound-leader
+    mustNot:
+      - derive authorization from sourceContext
+      - expose credential material to prompts or evidence
+      - complete a task before Product and evidence verification
+  - resourceName: acps-domain-worker
+    role: domain_worker
+    capabilities:
+      - domain-input-normalization
+      - constraint-analysis
+      - expected-product-definition
+    permissions:
+      teamHarness: assigned-worker
+      matrix: team-room-and-own-task
+      sharedWorkspace: assigned-task-read-write
+      acpsMcp: none
+    mustNot:
+      - call ACPs lifecycle tools
+      - select an external Partner
+      - claim external execution success
+  - resourceName: acps-verifier-worker
+    role: verifier_worker
+    capabilities:
+      - product-validation
+      - evidence-validation
+      - correlation-validation
+      - failure-classification
+    permissions:
+      teamHarness: assigned-worker
+      matrix: team-room-and-own-task
+      sharedWorkspace: result-read-verdict-write
+      acpsMcp: none
+    mustNot:
+      - mutate ACPs tasks
+      - accept mismatched bilateral identifiers
+      - turn BLOCKED or REVISION_NEEDED into completed
+

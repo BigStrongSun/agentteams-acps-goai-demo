@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acps.example/schemas/agentteams-acps-evidence-correlation-v1.json",
+  "title": "AgentTeams Matrix TeamHarness and ACPs correlation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sourceContext", "acps", "verifier"],
+  "properties": {
+    "sourceContext": {"$ref": "source-context.schema.json"},
+    "acps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["taskId", "sessionId", "partnerAic", "status"],
+      "properties": {
+        "taskId": {"type": "string", "minLength": 1, "maxLength": 512},
+        "sessionId": {"type": "string", "minLength": 1, "maxLength": 512},
+        "partnerAic": {"type": "string", "minLength": 1, "maxLength": 512},
+        "status": {"type": "string", "minLength": 1, "maxLength": 64}
+      }
+    },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["taskId", "verdict"],
+      "properties": {
+        "taskId": {"type": "string", "minLength": 1, "maxLength": 512},
+        "verdict": {"enum": ["PASS", "REVISION_NEEDED", "FAIL", "BLOCKED"]}
+      }
+    }
+  }
+}

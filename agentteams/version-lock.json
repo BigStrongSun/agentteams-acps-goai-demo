@@ -1,0 +1,13 @@
+{
+  "commit": "849182af8e017168a5a200a87b1062142caf462d",
+  "followMain": false,
+  "images": {
+    "controller": "higress-registry.cn-hangzhou.cr.aliyuncs.com/agentteams/agentteams-embedded:v1.2.2",
+    "manager": "higress-registry.cn-hangzhou.cr.aliyuncs.com/agentteams/agentteams-manager-copaw:v1.2.2",
+    "workers": "higress-registry.cn-hangzhou.cr.aliyuncs.com/agentteams/agentteams-qwenpaw-worker:v1.2.2"
+  },
+  "license": "Apache-2.0",
+  "name": "AgentTeams",
+  "schemaVersion": 1,
+  "tag": "v1.2.2"
+}

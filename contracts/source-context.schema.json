@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acps.example/schemas/agentteams-source-context-v1.json",
+  "title": "AgentTeams sourceContext",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "teamName",
+    "workerName",
+    "role",
+    "matrixRoomId",
+    "matrixEventId",
+    "agentTeamsTaskId"
+  ],
+  "properties": {
+    "teamName": {"type": "string", "minLength": 1, "maxLength": 512},
+    "workerName": {"type": "string", "minLength": 1, "maxLength": 512},
+    "role": {"type": "string", "minLength": 1, "maxLength": 512},
+    "matrixRoomId": {"type": "string", "minLength": 1, "maxLength": 512},
+    "matrixEventId": {"type": "string", "minLength": 1, "maxLength": 512},
+    "agentTeamsTaskId": {"type": "string", "minLength": 1, "maxLength": 512}
+  },
+  "description": "Only lineage/evidence metadata. It never grants authorization. Values are trimmed, reject control characters, and fail closed on missing or unknown fields."
+}

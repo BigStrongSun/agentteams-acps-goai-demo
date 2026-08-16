@@ -1,0 +1,50 @@
+{
+  "acps": {
+    "partnerAic": "1.2.156.3088.1.0001.00001.UXXA7J.AYRK14.1BXO",
+    "resultSha256": "bff3f0dc9c58979aa680085d70d60dfaec1274ac299f399a4b1fb66aa07c9b4f",
+    "sessionId": "session_9a2ef0178ccc",
+    "state": "completed",
+    "taskId": "task_af94e37ddfcc"
+  },
+  "agentTeams": {
+    "commit": "849182af8e017168a5a200a87b1062142caf462d",
+    "leaderWorkerName": "acps-e2e-team-leader",
+    "matrixEventId": "$ulByXDy_V4SWsJ_dIaZEqnVBYOlThTJFgmZBtwnnOg0",
+    "matrixRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+    "taskId": "acps-e2e-outbound-20260814-0502",
+    "teamName": "acps-outbound-e2e",
+    "version": "v1.2.2"
+  },
+  "capturedAt": "2026-08-14T05:34:25Z",
+  "failure": {
+    "adapterState": "accepted",
+    "agentTeamsTaskId": "acps-e2e-outbound-20260814-0502-verify",
+    "category": "partner-http-method-rejected",
+    "matrixEventId": "$EafWWaDwIRK27BTl8Bo6L4zz3wK28qhGhmVlyYoKb4M",
+    "matrixRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+    "observedErrorCode": "HTTP_405_METHOD_NOT_ALLOWED",
+    "projectedCompleted": false,
+    "verifierVerdict": "BLOCKED"
+  },
+  "provenance": {
+    "adapterArtifactSha256": "801eaaa827e7b7355fbf6997b8ebd2678658f3d1a19f0966f2037d39dd3e969b",
+    "agentTeamsArtifactSha256": "f0db4cd2e70eb14db0554fe750a5f4a77e0871e6e3b8378fa43b69ac71bd36f8",
+    "commands": [
+      "wsl -d openclaw -- docker exec agentteams-controller agt get teams",
+      "wsl -d openclaw -- docker exec agentteams-controller agt get workers",
+      "py -3.11 scripts/agentteams/run_agentteams_v1_2_2_e2e.py --input docs/evidence/agentteams-v1.2.2/observed-evidence-bundle.json --agentteams-artifact docs/evidence/agentteams-v1.2.2/agentteams-observed.json --adapter-artifact docs/evidence/agentteams-v1.2.2/adapter-observed.json --teamharness-artifact docs/evidence/agentteams-v1.2.2/teamharness-observed.json --check-only"
+    ],
+    "teamHarnessArtifactSha256": "ffd9f18b50426291041d6d8f8919520e7f6ee44a888909aae7ea65fbcc6c8fcf"
+  },
+  "schemaVersion": "acps.agentteams.e2e-summary.v1",
+  "status": "verified",
+  "transport": {
+    "endpoint": "http://192.168.0.1:8766/mcp",
+    "kind": "streamable-http",
+    "protocol": "standard-mcp"
+  },
+  "verifier": {
+    "verdict": "PASS",
+    "workerName": "acps-e2e-verifier-worker"
+  }
+}

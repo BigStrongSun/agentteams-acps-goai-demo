@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "adapter": {
+    "host": "0.0.0.0",
+    "port": 18766,
+    "database": "state/demo.sqlite3",
+    "mcpPath": "/mcp",
+    "maxRequestBytes": 1048576,
+    "maxConcurrency": 16,
+    "requestTimeoutSeconds": 120,
+    "rateLimitPerMinute": 120
+  },
+  "agentTeams": {
+    "version": "v1.2.2",
+    "commit": "849182af8e017168a5a200a87b1062142caf462d",
+    "wslDistro": "openclaw",
+    "repositoryPath": "<set-via-ACPS_AGENTTEAMS_REPOSITORY_PATH>"
+  }
+}

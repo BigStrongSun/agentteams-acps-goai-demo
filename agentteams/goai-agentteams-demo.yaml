@@ -1,0 +1,65 @@
+apiVersion: agentteams.io/v1beta1
+kind: Worker
+metadata:
+  name: acps-team-leader
+  annotations:
+    acps.io/agentteams-version: v1.2.2
+spec:
+  model: qwen3.5-plus
+  runtime: qwenpaw
+  workerName: acps-team-leader
+  identity: ACPs 域外协作协调者，负责拆解任务、调用外部 Partner 并汇总证据
+  soul: 只在域内能力不足时调用 ACPs；保持任务血缘，不得把来源上下文当成授权
+  agents: 通过 TeamHarness 分派领域任务和验证任务；外部协作只使用 acps-collaboration
+  skills:
+    - acps-collaboration
+  mcpServers:
+    - name: acps-adapter
+      url: http://host.docker.internal:18766/mcp
+      transport: http
+---
+apiVersion: agentteams.io/v1beta1
+kind: Worker
+metadata:
+  name: acps-domain-worker
+  annotations:
+    acps.io/agentteams-version: v1.2.2
+spec:
+  model: qwen3.5-plus
+  runtime: qwenpaw
+  workerName: acps-domain-worker
+  identity: ACPs 场景领域执行者，负责整理域内输入、约束与期望产物
+  soul: 只处理被分派的域内子任务，不直接操作 ACPs 身份、发现或任务生命周期
+  agents: 把结构化领域结论和未决约束提交回同一 TeamHarness 任务
+---
+apiVersion: agentteams.io/v1beta1
+kind: Worker
+metadata:
+  name: acps-verifier-worker
+  annotations:
+    acps.io/agentteams-version: v1.2.2
+spec:
+  model: qwen3.5-plus
+  runtime: qwenpaw
+  workerName: acps-verifier-worker
+  identity: ACPs 结果验证者，负责核对 Product、evidence、双侧关联 ID 与失败边界
+  soul: 不以文件存在、health、Echo 或模拟结果判定成功；证据不足时明确拒绝验收
+  agents: 从共享任务产物和 Matrix 事件读取结果，输出 PASS、REVISION_NEEDED 或 BLOCKED
+---
+apiVersion: agentteams.io/v1beta1
+kind: Team
+metadata:
+  name: acps-outbound-team
+  annotations:
+    acps.io/agentteams-version: v1.2.2
+spec:
+  teamName: acps-outbound-team
+  description: AgentTeams 域内三角色协作，通过 ACPs Adapter 调用域外异构 Partner
+  workerMembers:
+    - name: acps-team-leader
+      role: team_leader
+    - name: acps-domain-worker
+      role: worker
+    - name: acps-verifier-worker
+      role: worker
+  peerMentions: true

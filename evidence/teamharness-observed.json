@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "acps.agentteams.teamharness-observation.v1",
+  "capturedAt": "2026-08-14T05:34:25Z",
+  "project": {
+    "projectId": "acps-e2e-project-20260814-0502",
+    "primaryTaskId": "acps-e2e-outbound-20260814-0502",
+    "teamRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080"
+  },
+  "domainTask": {
+    "taskId": "acps-e2e-outbound-20260814-0502-domain",
+    "workerName": "acps-e2e-domain-worker",
+    "acknowledged": true,
+    "submitted": true,
+    "acceptedByLeader": true,
+    "marker": "ACPS_AGENTTEAMS_PARTNER_OK_20260814_0502"
+  },
+  "failureVerification": {
+    "taskId": "acps-e2e-outbound-20260814-0502-verify",
+    "workerName": "acps-e2e-verifier-worker",
+    "acpsTaskId": "task_e25810b0f9ea",
+    "assignmentEventId": "$EafWWaDwIRK27BTl8Bo6L4zz3wK28qhGhmVlyYoKb4M",
+    "mentionRecoveryEventId": "$bOmO2z0MzQmFASRYdjD3s5x6OG4LNzUUMJ6BQ86E61M",
+    "acknowledged": true,
+    "submitted": true,
+    "verdict": "BLOCKED",
+    "productVerified": false,
+    "projectedCompleted": false
+  },
+  "successVerification": {
+    "taskId": "acps-e2e-outbound-20260814-0502-verify-success",
+    "workerName": "acps-e2e-verifier-worker",
+    "acpsTaskId": "task_af94e37ddfcc",
+    "assignmentEventId": "$lSRC271jMzI2K39KhIImpiDmnZIZUqZOE79sqJ8qQ0w",
+    "mentionRecoveryEventId": "$5OoBAQjWfPJU-3varvVFrF1hP_c2nBeQF3P5b67hCVY",
+    "acknowledged": true,
+    "submitted": true,
+    "verdict": "PASS",
+    "productVerified": true,
+    "evidenceVerified": true,
+    "markerVerified": true
+  },
+  "notificationFailure": {
+    "taskId": "acps-e2e-outbound-20260814-0502-domain",
+    "notificationEventId": "$mPCBWPL8hf1R7wZEspv5ZjXrU17bS6RUS1uE_ESqIpE",
+    "notificationSent": true,
+    "workerObservedBehavior": "group text not mentioned, cached to history",
+    "recoveryMentionEventId": "$9-VxaWuSMdJNulJrqNaYu0SLVS5EdOAKC6ANzBJB9xw",
+    "sameTaskRecovered": true
+  },
+  "commands": [
+    "wsl -d openclaw -- docker exec agentteams-worker-acps-e2e-team-leader find /root/agentteams-fs/teams/acps-outbound-e2e/shared/tasks -maxdepth 2 -type f",
+    "wsl -d openclaw -- docker exec agentteams-worker-acps-e2e-verifier-worker sed -n 1,220p /root/agentteams-fs/teams/acps-outbound-e2e/shared/tasks/acps-e2e-outbound-20260814-0502-verify-success/result.md"
+  ]
+}

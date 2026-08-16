@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "acps.agentteams.adapter-observation.v1",
+  "capturedAt": "2026-08-14T05:34:25Z",
+  "profileId": "codex-ioapub",
+  "localAic": "1.2.156.3088.1.0001.00001.GY9NKP.7RYC52.0Q6J",
+  "transport": {
+    "agentTeamsToAdapter": "standard-mcp-streamable-http",
+    "adapterToPartner": "sdk-direct-rpc",
+    "authenticated": true
+  },
+  "sourceContext": {
+    "teamName": "acps-outbound-e2e",
+    "workerName": "acps-e2e-team-leader",
+    "role": "team_leader",
+    "matrixRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+    "matrixEventId": "$ulByXDy_V4SWsJ_dIaZEqnVBYOlThTJFgmZBtwnnOg0",
+    "agentTeamsTaskId": "acps-e2e-outbound-20260814-0502"
+  },
+  "success": {
+    "taskId": "task_af94e37ddfcc",
+    "sessionId": "session_9a2ef0178ccc",
+    "partnerAic": "1.2.156.3088.1.0001.00001.UXXA7J.AYRK14.1BXO",
+    "candidateId": "candidate-adp-1-2-156-3088-1-0001-00001-uxxa7j-ayrk14-1bxo",
+    "skillId": "csv-mcp",
+    "endpoint": "https://www.ioa.pub/aip-csv-mcp/rpc",
+    "state": "completed",
+    "isTerminal": true,
+    "awaitingCompletion": false,
+    "completeCalled": false,
+    "productCount": 1,
+    "product": {
+      "id": "csv-mcp-c1003bc6-e838-4e9e-a034-46d6f70a28c9",
+      "name": "Python 标准库 csv（CSV 规范化） 结果",
+      "marker": "ACPS_AGENTTEAMS_PARTNER_OK_20260814_0502",
+      "rowCount": 2,
+      "fileName": "normalized.csv",
+      "fileSize": 148,
+      "fileSha256": "71a4b860879012c84522d00f08b6e8865c9eeb2bf016e9b88a7ab3082fc56249",
+      "rawFileDigestVerified": true
+    },
+    "evidenceKinds": [
+      "agentteams-source-context",
+      "transport",
+      "sdk-task-result"
+    ]
+  },
+  "failure": {
+    "taskId": "task_e25810b0f9ea",
+    "sessionId": "session_a443d03ba601",
+    "partnerAic": "1.2.156.3088.0001.00001.EICKPT.BYKSV8.1.0BIB",
+    "skillId": "kolley-test-agent.echo-service",
+    "endpoint": "https://agent.kolley.asia/",
+    "state": "accepted",
+    "projectedCompleted": false,
+    "productCount": 0,
+    "observedErrorCode": "HTTP_405_METHOD_NOT_ALLOWED",
+    "getAttemptsObserved": 6,
+    "completeCalled": false
+  },
+  "additionalFailClosedObservation": {
+    "taskId": "task_e3d18e47759d",
+    "sessionId": "session_2e522369bf82",
+    "partnerAic": "1.2.156.3088.1.0001.00001.UXXA7J.AYRK14.1BXO",
+    "state": "failed",
+    "reason": "CSV requires a header and 1 to 500 data rows."
+  },
+  "commands": [
+    "Get-Content $env:TEMP\\acps-agentteams-v1.2.2-e2e\\adapter-e2e.stderr.log",
+    "py -3.11 scripts/agentteams/run_agentteams_v1_2_2_e2e.py --input docs/evidence/agentteams-v1.2.2/observed-evidence-bundle.json --agentteams-artifact docs/evidence/agentteams-v1.2.2/agentteams-observed.json --adapter-artifact docs/evidence/agentteams-v1.2.2/adapter-observed.json --teamharness-artifact docs/evidence/agentteams-v1.2.2/teamharness-observed.json --check-only"
+  ]
+}

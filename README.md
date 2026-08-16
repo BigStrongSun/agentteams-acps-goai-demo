@@ -1,6 +1,6 @@
 # AgentTeams × ACPs Adapter — GOAI Demo
 
-这是 GOAI Agent Infra 赛道的公开评审入口。仓库本身只保存交付说明、闭源边界和校验信息；可运行的 Windows x64 Demo 作为 [GitHub Release](https://github.com/BigStrongSun/agentteams-acps-goai-demo/releases/tag/v0.3.143-agentteams-v1.2.2-goai-demo) 附件提供，不把 Adapter 源码或二进制写入 Git 历史。
+这是 GOAI Agent Infra 赛道的公开评审入口。仓库直接公开三角色 AgentTeams YAML、Identity、Skill、Schema、脚本、样例、脱敏 evidence 和完整工程文档；可运行的 Windows x64 Demo 作为 [r2 GitHub Release](https://github.com/BigStrongSun/agentteams-acps-goai-demo/releases/tag/v0.3.143-agentteams-v1.2.2-goai-demo-r2) 附件提供，不把 Adapter 源码或二进制写入 Git 历史。
 
 ## 下载与校验
 
@@ -18,10 +18,24 @@ Get-FileHash -Algorithm SHA256 .\agentteams-acps-demo-0.3.143-agentteams-v1.2.2.
 期望 SHA-256：
 
 ```text
-a21b0a105d2300adba77a6a8c8b756bb16ec18696d42253835154a5115949906
+e4d81666afe36383640f4af60376f72c205f4ca0ba605f5a9a79988ed44eea35
 ```
 
 解压后从包内 `README.zh-CN.md` 开始，按 `scripts/start.ps1`、`scripts/verify.ps1`、`scripts/stop.ps1` 的顺序运行。包仅声明 PowerShell 7+ 和 Windows x64；完整 AgentTeams 场景还需要 Docker、固定版本 AgentTeams 以及评委自己的模型和 ACPs 配置。
+
+## 仓库导航
+
+- [完整部署与验收说明](README.zh-CN.md)
+- [GOAI 要求映射](SUBMISSION-CHECKLIST.zh-CN.md)
+- [架构与数据流](ARCHITECTURE-AND-DATAFLOW.zh-CN.md)
+- [三角色 AgentTeams 资源](agentteams/goai-agentteams-demo.yaml)与 [Agent Identity](agentteams/agent-identities.yaml)
+- [`acps-collaboration` Skill](agentteams/acps-collaboration/SKILL.md)
+- [标准 MCP 工具 Schema](contracts/mcp-tools.schema.json)
+- [成功/失败样例](examples/)与[脱敏真实 evidence](evidence/)
+- [安全和开放/闭源边界](SECURITY-AND-OPEN-SOURCE-BOUNDARY.zh-CN.md)
+- [Demo 录屏指南](VIDEO-RECORDING-GUIDE.zh-CN.md)
+
+仓库中的脚本是可审阅开源材料；实际运行请下载 Release，因为 Git 历史不会保存专有 EXE。
 
 ## 交付内容
 
@@ -36,11 +50,11 @@ a21b0a105d2300adba77a6a8c8b756bb16ec18696d42253835154a5115949906
 
 ## 开放与闭源边界
 
-公开内容包括 AgentTeams YAML、Identity、Skill、接口契约、脚本、样例和脱敏 evidence。`adapter/acps-adapter-runtime.exe` 是用 Nuitka 构建的专有评审二进制，不包含 Adapter Python 源码，也不宣称“绝对不可逆向”。
+公开内容包括 AgentTeams YAML、Identity、Skill、接口契约、脚本、样例和脱敏 evidence，并按 [Apache License 2.0](LICENSE) 开源；精确适用路径见 [LICENSE-SCOPE.md](LICENSE-SCOPE.md)。`adapter/acps-adapter-runtime.exe` 被明确排除于 Apache-2.0，是用 Nuitka 构建的专有评审二进制，不包含 Adapter Python 源码，也不宣称“绝对不可逆向”。
 
 归档不包含 Token、Cookie、私钥、真实数据库或证书私钥。MCP Token 在首次启动时由环境或本机安全文件提供/生成，不写入 YAML、Skill、Prompt、Matrix 消息、日志或 evidence。
 
-详见 [PROPRIETARY-NOTICE.md](PROPRIETARY-NOTICE.md) 与 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+这份 Apache-2.0 只属于 Demo 公开材料，不改变 ACPs Agent Adapter 私有源码项目的许可状态。详见 [PROPRIETARY-NOTICE.md](PROPRIETARY-NOTICE.md) 与 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
 ## 版本
 
@@ -48,4 +62,4 @@ a21b0a105d2300adba77a6a8c8b756bb16ec18696d42253835154a5115949906
 - AgentTeams: `v1.2.2`
 - AgentTeams commit: `849182af8e017168a5a200a87b1062142caf462d`
 - 平台: Windows x64
-- Release tag: `v0.3.143-agentteams-v1.2.2-goai-demo`
+- Release tag: `v0.3.143-agentteams-v1.2.2-goai-demo-r2`

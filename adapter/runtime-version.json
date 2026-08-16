@@ -1,0 +1,15 @@
+{
+  "adapterVersion": "0.3.143",
+  "binary": "acps-adapter-runtime.exe",
+  "buildMachinePathEmbedded": false,
+  "codexDaemonRequired": false,
+  "mcpSdkRange": ">=1.28,<2",
+  "mcpSdkVersion": "1.28.1",
+  "nuitkaVersion": "4.1.3",
+  "platform": "windows-x86_64",
+  "pythonImplementation": "CPython",
+  "pythonVersion": "3.11.9",
+  "runtimeInstancesPerPackage": 1,
+  "schemaVersion": 1,
+  "sqliteDatabasesPerPackage": 1
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-08-14T12:40:16Z",
+  "claimBoundary": "Real AgentTeams v1.2.2 outbound lifecycle executed through the packaged Nuitka runtime before final-state cleanup; this file is sanitized evidence, not a live replay.",
+  "runtime": {
+    "adapterVersion": "0.3.143",
+    "binary": "acps-adapter-runtime.exe",
+    "binarySha256": "26b450f1b89ffa110647f2fac7eba58fd7fbcd91bc18158b336564da0b99456e",
+    "platform": "windows-x86_64",
+    "standardMcpEndpoint": "/mcp",
+    "listenPortDuringCapture": 18766,
+    "database": "package-local temporary SQLite removed before distribution"
+  },
+  "agentTeams": {
+    "version": "v1.2.2",
+    "commit": "849182af8e017168a5a200a87b1062142caf462d",
+    "teamName": "acps-outbound-e2e",
+    "agentTeamsTaskId": "acps-packaged-e2e-20260814-1220",
+    "teamRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+    "taskRoomId": "!nCoMSOy8IG1p9cc4cz:matrix-local.agentteams.io:18080",
+    "sourceMatrixEventId": "$wk6jfH53VKNgpg2kEwfL7lMC72Mcj7bK3Xl-rroeZwM"
+  },
+  "sourceContext": {
+    "teamName": "acps-outbound-e2e",
+    "workerName": "acps-e2e-team-leader",
+    "role": "team_leader",
+    "matrixRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+    "matrixEventId": "$wk6jfH53VKNgpg2kEwfL7lMC72Mcj7bK3Xl-rroeZwM",
+    "agentTeamsTaskId": "acps-packaged-e2e-20260814-1220"
+  },
+  "success": {
+    "partnerAic": "1.2.156.3088.1.0001.00001.UXXA7J.AYRK14.1BXO",
+    "transport": "sdk-direct-rpc",
+    "taskId": "task_0c48d06a0197",
+    "sessionId": "session_819132184888",
+    "state": "completed",
+    "productCount": 1,
+    "product": {
+      "name": "normalized.csv",
+      "mimeType": "text/csv",
+      "size": 73,
+      "sha256": "0e2a7c80a3788101100e29738bfb5206d995e4177ed5bc8c71c801e4033a6d4a",
+      "marker": "ACPS_PACKAGED_EXE_OK_20260814_1220"
+    },
+    "adapterCorrelation": {
+      "sdkTaskResultId": "result-0aff4568-1064-46ab-8daa-52cab86047b5",
+      "productId": "csv-mcp-0af8f894-c502-4e77-b7e7-058c4967aefa",
+      "commandId": "cmd-2095e42a-b32b-49c0-9e83-2803b2c3097d"
+    }
+  },
+  "failure": {
+    "partnerAic": "1.2.156.3088.0001.00001.EICKPT.BYKSV8.1.0BIB",
+    "transport": "sdk-direct-rpc",
+    "taskId": "task_1195b339945b",
+    "sessionId": "session_133d1309beaa",
+    "state": "accepted",
+    "terminal": false,
+    "productCount": 0,
+    "error": "HTTP 405 Method Not Allowed",
+    "completeCalled": false,
+    "failClosed": true,
+    "adapterEventId": "evt_c549f3ee9aec"
+  },
+  "inputValidationFailure": {
+    "taskId": "task_e134ed8026a8",
+    "sessionId": "session_91d44cf171de",
+    "state": "failed",
+    "terminal": true,
+    "productCount": 0,
+    "error": "CSV rows must be rectangular.",
+    "sdkTaskResultId": "result-7382e369-c75d-46cb-a81e-d387b8eba689"
+  },
+  "redaction": {
+    "containsSecrets": false,
+    "containsDatabase": false,
+    "containsFullProductPayload": false,
+    "containsLocalAbsolutePaths": false
+  }
+}

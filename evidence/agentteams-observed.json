@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "acps.agentteams.runtime-observation.v1",
+  "capturedAt": "2026-08-14T05:34:25Z",
+  "source": {
+    "tag": "v1.2.2",
+    "commit": "849182af8e017168a5a200a87b1062142caf462d",
+    "path": "<redacted-local-path>"
+  },
+  "images": {
+    "controller": "higress-registry.cn-hangzhou.cr.aliyuncs.com/agentteams/agentteams-embedded:v1.2.2",
+    "manager": "higress-registry.cn-hangzhou.cr.aliyuncs.com/agentteams/agentteams-manager-copaw:v1.2.2",
+    "workers": "higress-registry.cn-hangzhou.cr.aliyuncs.com/agentteams/agentteams-qwenpaw-worker:v1.2.2"
+  },
+  "team": {
+    "name": "acps-outbound-e2e",
+    "phase": "Active",
+    "leader": "acps-e2e-team-leader",
+    "members": [
+      "acps-e2e-domain-worker",
+      "acps-e2e-verifier-worker"
+    ],
+    "readyWorkers": "2/2"
+  },
+  "workers": [
+    {
+      "name": "acps-e2e-team-leader",
+      "phase": "Running",
+      "model": "deepseek-chat",
+      "runtime": "qwenpaw"
+    },
+    {
+      "name": "acps-e2e-domain-worker",
+      "phase": "Running",
+      "model": "deepseek-chat",
+      "runtime": "qwenpaw"
+    },
+    {
+      "name": "acps-e2e-verifier-worker",
+      "phase": "Running",
+      "model": "deepseek-chat",
+      "runtime": "qwenpaw"
+    }
+  ],
+  "matrix": {
+    "teamRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+    "leaderDmRoomId": "!8BtZoYYGUVYExwkzsN:matrix-local.agentteams.io:18080",
+    "contextEventId": "$ulByXDy_V4SWsJ_dIaZEqnVBYOlThTJFgmZBtwnnOg0",
+    "mainTaskEventId": "$Z2ydoX59sML2LfQK4vN3XT7WSEDBqhVkOSLogE_4koQ",
+    "successVerifierAssignmentEventId": "$lSRC271jMzI2K39KhIImpiDmnZIZUqZOE79sqJ8qQ0w",
+    "successVerifierMentionEventId": "$5OoBAQjWfPJU-3varvVFrF1hP_c2nBeQF3P5b67hCVY"
+  },
+  "standardMcp": {
+    "transport": "streamable-http",
+    "endpoint": "http://192.168.0.1:8766/mcp",
+    "workerConnectionObserved": true,
+    "unauthenticatedStatus": 401,
+    "customMcpCallRouteUsed": false
+  },
+  "skill": {
+    "name": "acps-collaboration",
+    "distributedByOfficialPushWorkerSkills": true,
+    "leaderWorkspaceObserved": true
+  },
+  "commands": [
+    "wsl -d openclaw -- git -C <redacted-local-path> describe --tags --exact-match",
+    "wsl -d openclaw -- git -C <redacted-local-path> rev-parse HEAD",
+    "wsl -d openclaw -- docker exec agentteams-controller agt get teams",
+    "wsl -d openclaw -- docker exec agentteams-controller agt get workers"
+  ]
+}

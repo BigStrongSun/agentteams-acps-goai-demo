@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "product": {
+    "present": true,
+    "description": "外部非 Echo ACPs Partner 返回的业务 Product；正式 evidence 只保存有界摘要和哈希。"
+  },
+  "verifier": {
+    "verdict": "PASS",
+    "requiresSameAgentTeamsTask": true,
+    "requiresCompleteCorrelationIds": true
+  }
+}

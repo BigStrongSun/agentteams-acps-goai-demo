@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-08-14T12:40:16Z",
+  "projectId": "acps-packaged-e2e-final-verification-20260814-1220",
+  "projectStatus": "completed",
+  "requester": "acps-e2e-domain-worker",
+  "verifier": "acps-e2e-verifier-worker",
+  "leader": "acps-e2e-team-leader",
+  "taskRoomId": "!nCoMSOy8IG1p9cc4cz:matrix-local.agentteams.io:18080",
+  "teamRoomId": "!fWrrss0DnWJQfQbfnU:matrix-local.agentteams.io:18080",
+  "success": {
+    "taskId": "acps-packaged-e2e-final-verification-20260814-1220-success-final",
+    "assignmentEventId": "$isLDynevb2BasBW-lvng7HHLdKDbXH6w7biSX0ox-GY",
+    "ackEventId": "$JMQ5nfsYwDAuc1oDrlnNKv7ufw2O76cwshh3xkc3zCw",
+    "submissionEventId": "$Mnr1Gk5fzO6DtqS-DMDhU9Uka4jBaeLGAXpdPcnAhoA",
+    "completionMessageEventId": "$zQ--Fc2HM9wyVrVCtfxt4K1fDIXjfVxhAVGYGkcjjLM",
+    "acceptanceEventId": "$AoUP7vnCy_BBu3VN1jxunHeJMplLBqvrj25_NOsuVpU",
+    "verdict": "PASS",
+    "status": "completed"
+  },
+  "failure": {
+    "taskId": "acps-packaged-e2e-final-verification-20260814-1220-failure-final",
+    "assignmentEventId": "$rO3kA4FrySMbnU9jYXYMXxBO5-3Rag_C6RTrDIlX6O0",
+    "ackEventId": "$Q1j0kW5wk0TInmRzDH1o7YRy62OfL1x7eQgU5Sn0bS8",
+    "submissionEventId": "$kyrVtbIIZqcWy434RPVGX-RAp2mMVofklftUBkhmS-M",
+    "completionMessageEventId": "$lw1f7ENUeBFTvxr1fKb9KtNsDsarVojpjP7LYSV77TM",
+    "checkEventId": "$IDbDo29Whpx2CJk8Uomu7bovJxIhNDUXJ5tWiqpuaag",
+    "acceptanceEventId": "$JBYnUGLDgcXLU6n78EI_YlpnbUbINRb1TUgepAUl1gg",
+    "verdict": "PASS (fail-closed)",
+    "status": "completed"
+  },
+  "projectCompletionEventId": "$zaPixr5aEv5iVpdJg27xBuFgvnuswB_9tyoqhPkwCFc",
+  "requesterReportEventId": "$HyZ-V3Zk8JwIjQzksf8ciIZG4oWvzDpXoa1hL078Dc4",
+  "requesterReportMarkedSentEventId": "$oSgorrNsRzUqE98gCA-66dO9_-JZXIN6VJYeF_IS-0g",
+  "claimBoundary": "Event IDs were read from the authenticated Matrix timeline after TeamHarness submission, Leader check/accept, project completion, and requester-report delivery. No credentials are included."
+}
