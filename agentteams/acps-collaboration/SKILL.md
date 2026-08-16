@@ -96,4 +96,3 @@ failure: structured error and last verified boundary when not completed
 ## Verification rule
 
 Files, YAML parsing, port health, Echo, and synthetic logs are not success. Acceptance requires a real AgentTeams `v1.2.2` TeamHarness/Matrix task, a real Adapter Discovery and external AIP lifecycle, a returned Product in the same task context, a Verifier verdict, bilateral IDs, and at least one observable failed branch.
-

@@ -25,4 +25,3 @@ sourceContext:
 The Team Leader records the real ACPs `taskId` and `sessionId` in the same TeamHarness task, then asks `acps-verifier-worker` to validate Product, evidence, the selected Partner AIC, and all six source identifiers. A failed Discovery, policy rejection, Partner rejection, timeout, or verification mismatch remains an explicit failure branch in Matrix and TeamHarness.
 
 Successful acceptance requires a real external ACPs Partner response and an explicit Verifier `PASS`; the YAML above, an MCP health response, or an Echo result is never sufficient.
-

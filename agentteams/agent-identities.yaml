@@ -49,4 +49,3 @@ agents:
       - mutate ACPs tasks
       - accept mismatched bilateral identifiers
       - turn BLOCKED or REVISION_NEEDED into completed
-
