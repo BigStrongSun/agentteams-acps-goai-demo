@@ -1,0 +1,20 @@
+# Release binaries are uploaded as GitHub Release assets, never committed.
+*.zip
+*.7z
+*.exe
+*.dll
+*.py
+*.pyc
+__pycache__/
+src/
+tests/
+*.sqlite
+*.sqlite3
+*.db
+.demo-secrets/
+.demo-run/
+state/
+*.pem
+*.key
+.env
+!.env.example

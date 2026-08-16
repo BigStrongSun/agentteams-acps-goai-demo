@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "releaseTag": "v0.3.143-agentteams-v1.2.2-goai-demo",
+  "platform": "windows-x64",
+  "adapterVersion": "0.3.143",
+  "agentTeams": {
+    "tag": "v1.2.2",
+    "commit": "849182af8e017168a5a200a87b1062142caf462d"
+  },
+  "archive": {
+    "name": "agentteams-acps-demo-0.3.143-agentteams-v1.2.2.zip",
+    "bytes": 28038192,
+    "sha256": "a21b0a105d2300adba77a6a8c8b756bb16ec18696d42253835154a5115949906"
+  },
+  "sourceBoundary": "The public repository and release do not contain ACPs Adapter Python source code."
+}
